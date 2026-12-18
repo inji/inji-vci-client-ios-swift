@@ -14,15 +14,13 @@ let package = Package(
             targets: ["VCIClient"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/valpackett/SwiftCBOR", .upToNextMajor(from: "0.5.0")),
-        .package(url: "https://github.com/inji/inji-openid4vp-ios-swift", exact: "1.0.0-rc.1"),
+        .package(url: "https://github.com/inji/inji-openid4vp-ios-swift", branch: "develop"),
         .package(url: "https://github.com/beatt83/jose-swift.git", "4.0.2" ..< "4.0.3")
     ],
     targets: [
         .target(
             name: "VCIClient",
             dependencies: [
-                "SwiftCBOR",
                 .product(name: "OpenID4VP", package: "inji-openid4vp-ios-swift"),
                 .product(name: "jose-swift", package: "jose-swift"),
                 "OpenID4VPBridge"
@@ -32,7 +30,6 @@ let package = Package(
             name: "VCIClientTests",
             dependencies: [
                 "VCIClient",
-                "SwiftCBOR",
                 .product(name: "OpenID4VP", package: "inji-openid4vp-ios-swift"),
                 .product(name: "jose-swift", package: "jose-swift")
             ]
