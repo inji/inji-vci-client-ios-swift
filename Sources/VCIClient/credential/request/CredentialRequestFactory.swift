@@ -7,6 +7,9 @@ class CredentialRequestFactory {
         credentialConfigurationId: String,
         proofs: CredentialRequestProofs?
     ) throws -> URLRequest {
+        if let proofs, proofs.isEmpty {
+            throw InvalidDataProvidedException("Proof collection cannot be empty")
+        }
 
         var request = try constructBaseRequest(
             accessToken: accessToken,
