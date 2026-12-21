@@ -83,4 +83,25 @@ final class CredentialRequestFactoryTests: XCTestCase {
 
         XCTAssertNil(json["proofs"])
     }
+
+    func testCreateCredentialRequest_withEmptyProofs_throwsException() {
+        let factory = CredentialRequestFactory()
+        let issuer = IssuerMetadata(
+            credentialIssuer: "https://issuer.example.com",
+            credentialEndpoint: "https://issuer.example.com/credential",
+            credentialType: ["VerifiableCredential"],
+            credentialFormat: .ldp_vc
+        )
+
+        XCTAssertThrowsError(
+            try factory.createCredentialRequest(
+                accessToken: "token",
+                issuer: issuer,
+                credentialConfigurationId: "UniversityDegreeCredential",
+                proofs: CredentialRequestProofs(proofs: [])
+            )
+        ) { error in
+            XCTAssertTrue(error is InvalidDataProvidedException)
+        }
+    }
 }
