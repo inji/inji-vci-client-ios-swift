@@ -41,8 +41,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/inji/inji-openid4vp-ios-swift",
       "state" : {
-        "branch" : "develop",
-        "revision" : "14b7b9b0c15a62f3b61b8db0acc5e5ddf3bca478"
+        "branch" : "release-1.0.x",
+        "revision" : "bd96084dc299d7e0794803767e20deb019a9c3e5"
       }
     },
     {
